@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Professional Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="layers"></i>
+            <span>TaskFlow</span>
+        </div>
+        <div class="nav-actions">
+            <!-- Removed theme and fullscreen toggles -->
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Sidebar Stats -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+                <p>Track your productivity</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-icon">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card completed">
+                    <div class="stat-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card pending">
+                    <div class="stat-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">In Progress</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card overdue">
+                    <div class="stat-icon">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="overdueTasks">0</span>
+                        <span class="stat-label">Overdue</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <button class="quick-btn" id="addTaskQuick">
+                    <i data-lucide="plus"></i>
+                    New Task
+                </button>
+                <button class="quick-btn" id="clearCompleted">
+                    <i data-lucide="trash-2"></i>
+                    Clear Completed
+                </button>
+                <button class="quick-btn" id="exportTasks">
+                    <i data-lucide="download"></i>
+                    Export Tasks
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Task Creation Section -->
+            <section class="task-creation">
+                <div class="section-header">
+                    <h1>Create Task</h1>
+                    <button class="collapse-btn" id="collapseForm">
+                        <i data-lucide="chevron-up"></i>
+                    </button>
+                </div>
+                
+                <div class="task-form" id="taskFormContainer">
+                    <form id="taskForm">
+                        <div class="form-row">
+                            <div class="input-group flex-2">
+                                <div class="input-wrapper">
+                                    <input type="text" id="taskTitle" required placeholder="What needs to be done?">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <div class="select-wrapper">
+                                    <select id="taskPriority">
+                                        <option value="low">Low Priority</option>
+                                        <option value="medium" selected>Medium Priority</option>
+                                        <option value="high">High Priority</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <input type="date" id="taskDueDate">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <div class="select-wrapper">
+                                    <select id="taskStatus">
+                                        <option value="not-started" selected>Not Started</option>
+                                        <option value="in-progress">In Progress</option>
+                                        <option value="completed">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <div class="textarea-wrapper">
+                                    <textarea id="taskDescription" placeholder="Add description (optional)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <button type="submit" class="create-btn">
+                                    <i data-lucide="plus"></i>
+                                    Create Task
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Controls & Filters -->
+            <section class="controls-section">
+                <div class="controls-header">
+                    <div class="search-container">
+                        <div class="search-wrapper">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="searchInput" placeholder="Search tasks, descriptions, or keywords...">
+                            <button class="search-clear" id="clearSearch">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="view-controls">
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i data-lucide="grid-3x3"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i data-lucide="list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <div class="filter-wrapper">
+                            <i data-lucide="filter"></i>
+                            <select id="filterPriority">
+                                <option value="">All Priorities</option>
+                                <option value="high">High Priority</option>
+                                <option value="medium">Medium Priority</option>
+                                <option value="low">Low Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="filter-wrapper">
+                            <i data-lucide="activity"></i>
+                            <select id="filterStatus">
+                                <option value="">All Status</option>
+                                <option value="not-started">Not Started</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="filter-wrapper">
+                            <i data-lucide="calendar-days"></i>
+                            <select id="filterDueDate">
+                                <option value="">All Dates</option>
+                                <option value="overdue">Overdue</option>
+                                <option value="today">Due Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="filter-wrapper">
+                            <i data-lucide="arrow-up-down"></i>
+                            <select id="sortBy">
+                                <option value="created">Date Created</option>
+                                <option value="dueDate">Due Date</option>
+                                <option value="priority">Priority</option>
+                                <option value="title">Alphabetical</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="reset-filters" id="resetFilters">
+                        <i data-lucide="rotate-ccw"></i>
+                        Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tasks Display -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>Tasks</h2>
+                    <div class="task-count">
+                        <span id="filteredCount">0</span> tasks
+                    </div>
+                </div>
+                
+                <div id="tasksContainer" class="tasks-container grid-view">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+                
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <i data-lucide="clipboard-check"></i>
+                    </div>
+                    <h3>No tasks found</h3>
+                    <p>Create your first task to get started, or adjust your filters to see more tasks.</p>
+                    <button class="empty-action" onclick="document.getElementById('taskTitle').focus()">
+                        <i data-lucide="plus"></i>
+                        Create First Task
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>
+                    <i data-lucide="edit"></i>
+                    Edit Task
+                </h2>
+                <button class="modal-close" onclick="closeEditModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <form id="editTaskForm" class="modal-form">
+                <div class="form-row">
+                    <div class="input-group full-width">
+                        <div class="input-wrapper">
+                            <input type="text" id="editTaskTitle" required placeholder="Task title">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <div class="select-wrapper">
+                            <select id="editTaskPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium">Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <input type="date" id="editTaskDueDate">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <div class="select-wrapper">
+                            <select id="editTaskStatus">
+                                <option value="not-started">Not Started</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group full-width">
+                        <div class="textarea-wrapper">
+                            <textarea id="editTaskDescription" placeholder="Task description"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="taskDetailModal" class="modal-overlay">
+        <div class="modal task-detail-modal">
+            <div class="modal-header">
+                <h2 id="detailTaskTitle">Task Details</h2>
+                <button class="modal-close" onclick="closeTaskDetailModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="task-detail-content">
+                <div class="detail-section">
+                    <h3><i data-lucide="info"></i> Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Priority</span>
+                            <span class="detail-value" id="detailPriority"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value" id="detailStatus"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Due Date</span>
+                            <span class="detail-value" id="detailDueDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Created</span>
+                            <span class="detail-value" id="detailCreated"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i data-lucide="file-text"></i> Description</h3>
+                    <div class="detail-description" id="detailDescription">
+                        No description provided
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeTaskDetailModal()">
+                    Close
+                </button>
+                <button type="button" class="btn-primary" onclick="editTaskFromDetail()">
+                    Edit Task
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
